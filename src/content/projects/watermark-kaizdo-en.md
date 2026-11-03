@@ -6,7 +6,7 @@ updatedDate: 2026-10-27
 tags: ['Live Streaming', 'Watermark', 'Anti-Piracy', 'OBS', 'Online Tool']
 featured: false
 coverImage: '/projects/watermark-kaizdo/cover.png'
-website: 'https://watermark.kaizdo.com/'
+website: 'https://kaizdo.com/'
 lang: 'en'
 applicationCategory: 'WebApplication'
 operatingSystem: 'Any'
@@ -131,4 +131,4 @@ The author also open-sourced [moon-watermark](/projects/moon-watermark-en/), a M
 
 ## Links
 
-- Try it online: https://watermark.kaizdo.com/
+- Try it online: https://kaizdo.com/

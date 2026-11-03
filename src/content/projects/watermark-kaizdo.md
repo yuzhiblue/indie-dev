@@ -6,7 +6,7 @@ updatedDate: 2026-10-27
 tags: ['直播', '水印', '防盗播', 'OBS', '在线工具']
 featured: true
 coverImage: '/projects/watermark-kaizdo/cover.png'
-website: 'https://watermark.kaizdo.com/'
+website: 'https://kaizdo.com/'
 lang: 'zh'
 applicationCategory: 'WebApplication'
 operatingSystem: 'Any'
@@ -131,4 +131,4 @@ OBS Studio 和各平台直播伴侣（抖音/快手/视频号等），只要支�
 
 ## 链接
 
-- 在线使用：https://watermark.kaizdo.com/
+- 在线使用：https://kaizdo.com/

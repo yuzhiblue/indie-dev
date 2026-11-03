@@ -6,7 +6,7 @@ updatedDate: 2026-10-27
 tags: ['ライブ配信', 'ウォーターマーク', '防盗撮', 'OBS', 'オンラインツール']
 featured: false
 coverImage: '/projects/watermark-kaizdo/cover.png'
-website: 'https://watermark.kaizdo.com/'
+website: 'https://kaizdo.com/'
 lang: 'ja'
 applicationCategory: 'WebApplication'
 operatingSystem: 'Any'
@@ -131,4 +131,4 @@ OBS Studio と各プラットフォームの配信コンパニオン（Douyin / 
 
 ## リンク
 
-- オンラインで使う：https://watermark.kaizdo.com/
+- オンラインで使う：https://kaizdo.com/
