@@ -2,7 +2,7 @@
 title: '抖音直播定时助手（Doutimer）'
 description: '通过调用 Windows 底层 API 实现自动化点击，支持抖音、快手双平台的直播定时开播与下播工具。'
 pubDate: 2025-07-16
-updatedDate: 2026-10-25
+updatedDate: 2026-11-19
 tags: ['Windows', '自动化', '直播', '抖音']
 featured: true
 coverImage: '/projects/doutimer/cover.png'
@@ -20,9 +20,9 @@ draft: false
 本软件运行环境要求：win10 / win11 64 位，支持本地和云电脑，不支持多开；
 
 
-## 最新版 0.5.6（2026-10-10 更新）
+## 最新版 0.5.7（2026-10-10 更新）
 
-- 修复托盘区无法双击的问题；
+- 修复已知bug；
 
 ## 界面截图
 
@@ -38,11 +38,11 @@ draft: false
 https://cnb.cool/yuzhiblue/Releases
 
 - 蓝奏云：
-https://wwbqm.lanzouv.com/iy57j4bc3eje 密码:hhct
+https://wwbqm.lanzouv.com/iHPki4gky21i 密码:b6o2
 
 - 百度网盘：
-通过网盘分享的文件：Dou_0.5.6.exe
-链接: https://pan.baidu.com/s/1I-nettA5wUf1ARlEIBgCVQ?pwd=7yfp 提取码: 7yfp 复制这段内容后打开百度网盘手机App，操作更方便哦
+通过网盘分享的文件：Dou_0.5.7.exe
+链接: https://pan.baidu.com/s/1QN_drKGV7fG4MWnF0u5_eA?pwd=uxyj 提取码: uxyj 复制这段内容后打开百度网盘手机App，操作更方便哦
 
 ### 使用教程
 
@@ -61,6 +61,7 @@ https://wwbqm.lanzouv.com/iy57j4bc3eje 密码:hhct
 
 | 版本 | 说明 |
 | --- | --- |
+| 0.5.7 | 修复软件已知bug，提升软件的稳定性。 |
 | 0.5.6 | 修复托盘区无法双击的问题 |
 | 0.5.5 | - 修复诊断模块 qInstallMessageHandler 死代码（v0.5.4 回归问题），Qt 致命信息恢复写入日志。 - crash.log 启动补发判据改为真实崩溃证据：良性 COM 噪音（0x80040155 / 0x8001010D）启动时清空不再误报；真实证据归档为 .prev 并补发一次；新装机场景自动排除。 - 诊断包新增最近 3 张失败截图（screenshots/ 目录），便于识别遮挡点击的弹窗。 |
 | 0.5.4 | 修复已知bug，优化开播下播流程 |
