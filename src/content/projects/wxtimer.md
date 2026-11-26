@@ -2,7 +2,7 @@
 title: '视频号直播定时助手（Wxtimer）'
 description: '直播定时助手的视频号版本，调用 Windows 底层 API 实现自动化点击，支持直播带货、循环直播与多组定时。'
 pubDate: 2025-05-21
-updatedDate: 2026-10-25
+updatedDate: 2026-11-26
 tags: ['Windows', '自动化', '视频号', '直播']
 featured: true
 coverImage: '/projects/wxtimer/cover.png'
@@ -15,7 +15,7 @@ draft: false
 
 欢迎使用视频号直播定时助手！本软件是直播定时助手的视频号版本。
 
-最新版本 0.5.0，简洁稳定，欢迎试用。
+最新版本 0.5.1，简洁稳定，欢迎试用。
 
 通过调用 Windows 底层 API 接口，实现自动化点击功能。本软件旨在提高个人直播效率，请勿用于违法违规用途。
 
@@ -31,7 +31,15 @@ draft: false
 - 邮件通知功能
 - 支持多种定时方式
 
-## 最新版 0.5.0
+## 最新版 0.5.1
+
+真机测试修复：线程收尾、授权缓存v2、诊断包版本与窗口歧义
+- 线程/退出：修复锁获取失败及带货下播早退漏发 finished 导致 QThread 不退出/UI 卡死；退出时保存配置；托盘退出改走 closeEvent；迟到 finished 信号判空并按来源过滤；closeEvent 防重入，统一线程等待后 deleteLater，消除双击关闭 QThread 警告
+- 授权：缓存签名升级为 v2（duration_days 入签）并兼容旧 v1 缓存；网络失败且本地缓存有效时保留解锁；WMI 采集失败写日志；durationDays 字符串/坏值安全转换
+- 带货下播：微信窗口未响应/未找到改为跳过微信步骤、继续执行关播流程
+- UIA：窗口查找加 found_index=0，避免多窗口歧义异常；失败截图路径改为 exe 基准目录
+- 诊断包：邮件标题/正文/zip 内 diag_info.txt 增加软件版本号
+- 其他：info_changed 补 @slot(str)，修复邮件失败回调失效
 
 ## 界面截图
 
