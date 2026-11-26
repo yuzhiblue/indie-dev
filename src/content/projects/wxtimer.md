@@ -52,12 +52,12 @@ draft: false
 ### 下载地址
 
 - 蓝奏云下载：
-https://wwbqm.lanzouv.com/itk054datoqh
-密码:8hb0
+https://wwbqm.lanzouv.com/iTLiv4hcxa8f
+密码:g8e0
 
 - 百度网盘：
-通过网盘分享的文件：wx_0.5.0.exe
-链接: https://pan.baidu.com/s/13KYJ5hJTkhsgCB1dk2cz7g?pwd=rh2u 提取码: rh2u 复制这段内容后打开百度网盘手机App，操作更方便哦
+通过网盘分享的文件：wx_0.5.1.exe
+链接: https://pan.baidu.com/s/1qieUe8WUAcg_zVdkk1nhbw?pwd=37wq 提取码: 37wq 复制这段内容后打开百度网盘手机App，操作更方便哦
 
 ### 购买地址
 
