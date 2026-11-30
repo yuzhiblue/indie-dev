@@ -5,6 +5,7 @@ pubDate: 2026-10-27
 updatedDate: 2026-10-27
 tags: ['支付', 'Cloudflare', '独立开发', '基础设施', '内部系统']
 featured: false
+coverImage: '/projects/pay-gateway/cover.png'
 lang: 'zh'
 applicationCategory: 'WebApplication'
 operatingSystem: 'Any'

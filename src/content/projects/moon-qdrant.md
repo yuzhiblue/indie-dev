@@ -5,6 +5,7 @@ pubDate: 2026-10-27
 updatedDate: 2026-10-27
 tags: ['MoonBit', '开源', '向量数据库', 'RAG', '客户端库']
 featured: false
+coverImage: '/projects/moon-qdrant/cover.png'
 github: 'https://github.com/yuzhiblue/moon-qdrant'
 lang: 'zh'
 applicationCategory: 'DeveloperApplication'

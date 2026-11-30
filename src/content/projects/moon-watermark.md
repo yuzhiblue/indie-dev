@@ -5,6 +5,7 @@ pubDate: 2026-10-27
 updatedDate: 2026-10-27
 tags: ['MoonBit', '开源', '水印', '图像处理', '信息安全']
 featured: false
+coverImage: '/projects/moon-watermark/cover.png'
 github: 'https://github.com/yuzhiblue/moon-watermark'
 lang: 'zh'
 applicationCategory: 'DeveloperApplication'

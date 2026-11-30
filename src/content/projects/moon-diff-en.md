@@ -5,6 +5,7 @@ pubDate: 2026-10-27
 updatedDate: 2026-10-27
 tags: ['MoonBit', 'Open Source', 'Diff', 'Algorithms', 'Library']
 featured: false
+coverImage: '/projects/moon-diff/cover.png'
 github: 'https://github.com/yuzhiblue/moon-diff'
 lang: 'en'
 applicationCategory: 'DeveloperApplication'

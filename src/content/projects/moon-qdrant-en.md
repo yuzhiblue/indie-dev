@@ -5,6 +5,7 @@ pubDate: 2026-10-27
 updatedDate: 2026-10-27
 tags: ['MoonBit', 'Open Source', 'Vector Database', 'RAG', 'Client Library']
 featured: false
+coverImage: '/projects/moon-qdrant/cover.png'
 github: 'https://github.com/yuzhiblue/moon-qdrant'
 lang: 'en'
 applicationCategory: 'DeveloperApplication'
