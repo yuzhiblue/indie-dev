@@ -1,8 +1,8 @@
 ---
 title: 'Live Stream Sticker Watermark — Anti-Piracy · Anti-Recording · Forensic Tracing'
-description: 'An online watermark sticker tool for streamers and content creators: plug-and-play OBS browser source, no software installation. 21 behavior effects, seamless green-screen blending, dynamic forensic variables (time / session / channel), free-form 4K canvas. Free tier forever.'
+description: 'An online watermark sticker tool for streamers and content creators: plug-and-play OBS browser source, no software installation. Cloudflare Workers architecture with WebSocket live config push. 21 behavior effects, seamless green-screen blending, dynamic forensic variables (time / session / channel), free-form 4K canvas. Free tier forever.'
 pubDate: 2026-10-27
-updatedDate: 2026-10-27
+updatedDate: 2026-12-19
 tags: ['Live Streaming', 'Watermark', 'Anti-Piracy', 'OBS', 'Online Tool']
 featured: false
 coverImage: '/projects/watermark-kaizdo/cover.png'
@@ -19,6 +19,8 @@ draft: false
 An **online live-stream sticker watermark tool** that brings anti-piracy, anti-recording and forensic tracing to public-facing live streams.
 
 Everything runs in the browser — **no local software to install**: lay out your watermark stickers in the web editor, copy the render URL, and add a single browser source in OBS (or your streaming companion app). The watermark is overlaid on your stream instantly — with transparent background support, truly plug-and-play.
+
+The backend runs on **Cloudflare Workers** (Hono + D1 + R2 + Durable Object), with no server to maintain. Changing a setting in the dashboard pushes it to the live render page over **WebSocket** — with backoff reconnect and ETag polling fallback — so the stream updates without a refresh.
 
 From that moment, every frame of your stream carries your mark. Screen recordings, screenshots, re-uploads — every copy that leaves your stream carries it too.
 
@@ -42,8 +44,8 @@ Insert dynamic variables into stickers:
 
 - `{time}` — real-time timestamp
 - `{date}` — current date
-- `{session}` — session number
-- `{channel}` — channel code
+- `{session}` — session number (generated from the project id + current date, constant for a project per day)
+- `{channel}` — channel code (≤40 characters, distribute one per recipient)
 - `{random}` — random identifier
 
 Combine several variables in one watermark to build a complete **traceability chain**: the pirated footage itself carries "which session, which channel, what time". Distribute a unique channel code per recipient and the leak source is one lookup away.
@@ -52,26 +54,37 @@ Combine several variables in one watermark to build a complete **traceability ch
 
 A static watermark dies to one screenshot crop — so the stickers move:
 
-- Scrolling, jumping, breathing, blinking, rotating, shaking, pulsing, ghosting and more — **21 behavior effects**;
-- Three independent overlay channels, no interference;
+- Three independent channels — motion, opacity and transform — with **21 behavior effects** in total (7 motion + 6 opacity + 8 transform), stacked without interference;
 - Built-in scene presets, one-click apply;
-- **Trajectory drift** moves the watermark position over time — AI-based repair or cropping against it costs far more effort.
+- **Trajectory drift** salts the seed every 5 minutes to change the hop trajectory — AI-based repair or cropping against it costs far more effort.
+
+### Defense Toolkit and Evidence Chain
+
+A permanent "Defense Toolkit" panel on the right side of the editor:
+
+- **Strength presets** (light / medium / heavy / evidence): pick the best combination allowed by your plan; the "evidence" preset builds a corner ID + timecode + full-screen warning tile in one click;
+- **Tiling**: clone the selected stickers across a grid or the four corners, with salted clone seeds so copies don't hop in sync;
+- **Evidence package export**: a config snapshot JSON with a SHA-256 self-check, used to prove watermark configuration and ownership in a dispute.
 
 ### Text + Image Stickers, Pixel-Accurate Layout
 
-- Free text stickers (CJK and Latin fonts) and image stickers (logos, QR codes);
+- Free text stickers (CJK and Latin fonts) and image stickers (logos, QR codes); uploads go to R2 with per-user quota (50MB Free / 500MB Pro);
 - Drag, scale and rotate from any corner, positioned to the pixel;
 - Multi-sticker compositions; one configuration reusable across multiple stream projects.
 
 ### Seamless Green-Screen Blending
 
-Green-screen / solid-background mode is supported. Window captures and assets without alpha channels blend seamlessly into your stream — no extra asset processing needed.
+For streaming companions without a browser source (Douyin / Kuaishou etc.): add `&bg=00ff00` to the render URL, open it in a browser, capture that window in your companion app and key out the pure-green background — no extra asset processing needed.
 
 ### Free-Form Canvas, up to 4K
 
 - Canvas up to 4K, plus portrait and arbitrary sizes;
 - One-click tile across the full frame, or pin to all four corners;
 - Landscape streams, portrait e-commerce, course recordings — one editor covers them all.
+
+### Chinese / English / Japanese
+
+The whole site supports zh / en / ja, switched by `?lang=` > cookie > browser language > Chinese — equally usable on overseas platforms (Twitch / YouTube / TikTok).
 
 ## A Quick Look
 
@@ -91,9 +104,9 @@ Green-screen / solid-background mode is supported. Window captures and assets wi
 
 1. **Register and create a project** — free sign-up, sized to your stream canvas;
 2. **Lay out stickers in the web editor** — add text/image stickers, configure effects and dynamic variables, with live WYSIWYG preview;
-3. **Add a browser source in OBS** — paste the render URL and enable "transparent background". Done.
+3. **Add a browser source in OBS** — paste the render URL and enable "transparent background". Done. Later dashboard changes sync to the stream live over WebSocket.
 
-Works with OBS Studio and platform streaming companions (Douyin / Kuaishou / WeChat Channels and more) — anything that supports a browser source.
+Works with OBS Studio and platform streaming companions (Douyin / Kuaishou / WeChat Channels and more) — anything that supports a browser source; companions without one can use green-screen mode.
 
 ## Use Cases
 
@@ -106,8 +119,8 @@ Works with OBS Studio and platform streaming companions (Douyin / Kuaishou / WeC
 
 ## Free vs Pro
 
-- **Free tier**: forever free, up to 1280×720, all core features included;
-- **Pro tier**: unlocks 4K / portrait canvases and all behavior & combination effects.
+- **Free tier**: forever free — 3 projects, up to 20 stickers each, 1080p canvas, basic effects (static / hop / scroll) and `{time}{date}` variables, 50MB image storage;
+- **Pro tier**: $9.9/mo, $99/yr or $199 lifetime (or activate with a code) — 10 projects, up to 99 stickers, 4K canvas and all 21 effects, combined behaviors, `{session}{channel}{random}` variables, scene presets / trajectory drift / tiling / corner defense, 500MB image storage.
 
 Start free, run the whole flow, upgrade only if it earns it — no gates.
 
@@ -116,14 +129,14 @@ Start free, run the whole flow, upgrade only if it earns it — no gates.
 **Q: Do I need to install anything?**
 No. Everything runs in the browser; OBS only needs one browser source.
 
-**Q: Which streaming software is supported?**
-OBS Studio and platform streaming companions (Douyin / Kuaishou / WeChat Channels, etc.) — anything with browser-source support.
+**Q: My streaming companion has no browser source — what then?**
+Use green-screen mode: add `&bg=00ff00` to the render URL, open it in a browser, capture that window in your companion and key out the pure green.
 
 **Q: Can the watermark be cropped out?**
 With trajectory drift and multi-channel effects, simple crops rarely get everything. That said — as stated above — no watermark can guarantee 100% protection; the value lies in raising piracy costs and preserving forensic evidence.
 
 **Q: Will it slow down my stream?**
-The watermark renders as a browser source and doesn't compete with game/camera capture for encoding resources. Under normal configurations the impact on stream performance is negligible.
+The watermark renders as a browser source and doesn't compete with game/camera capture for encoding resources; config changes travel as WebSocket deltas. Under normal configurations the impact on stream performance is negligible.
 
 ## Related Open Source
 
