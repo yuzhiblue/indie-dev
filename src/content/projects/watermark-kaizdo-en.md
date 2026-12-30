@@ -1,8 +1,8 @@
 ---
 title: 'Live Stream Sticker Watermark — Anti-Piracy · Anti-Recording · Forensic Tracing'
-description: 'An online watermark sticker tool for streamers and content creators: plug-and-play OBS browser source, no software installation. Cloudflare Workers architecture with WebSocket live config push. 21 behavior effects, seamless green-screen blending, dynamic forensic variables (time / session / channel), free-form 4K canvas. Free tier forever.'
+description: 'An online watermark sticker tool for streamers and content creators: plug-and-play OBS browser source, no software installation. Cloudflare Workers architecture with WebSocket live config push. 21 behavior effects, seamless green-screen blending, dynamic forensic variables (time / session / channel), free-form 4K canvas. 7-day Lite trial on signup.'
 pubDate: 2026-10-27
-updatedDate: 2026-12-19
+updatedDate: 2026-12-30
 tags: ['Live Streaming', 'Watermark', 'Anti-Piracy', 'OBS', 'Online Tool']
 featured: false
 coverImage: '/projects/watermark-kaizdo/cover.png'
@@ -54,7 +54,7 @@ Combine several variables in one watermark to build a complete **traceability ch
 
 A static watermark dies to one screenshot crop — so the stickers move:
 
-- Three independent channels — motion, opacity and transform — with **21 behavior effects** in total (7 motion + 6 opacity + 8 transform), stacked without interference;
+- Three independent channels — motion, opacity and transform — with **21 behavior effects** in total (7 motion + 6 opacity + 8 transform), stacked without interference; the step-flash effect lets you set its on/off seconds independently (e.g. 3s on / 15s off);
 - Built-in scene presets, one-click apply;
 - **Trajectory drift** salts the seed every 5 minutes to change the hop trajectory — AI-based repair or cropping against it costs far more effort.
 
@@ -68,7 +68,7 @@ A permanent "Defense Toolkit" panel on the right side of the editor:
 
 ### Text + Image Stickers, Pixel-Accurate Layout
 
-- Free text stickers (CJK and Latin fonts) and image stickers (logos, QR codes); uploads go to R2 with per-user quota (50MB Free / 500MB Pro);
+- Free text stickers (CJK and Latin fonts) and image stickers (logos, QR codes); uploads go to R2 with per-user quota (50MB Lite / 500MB Pro);
 - Drag, scale and rotate from any corner, positioned to the pixel;
 - Multi-sticker compositions; one configuration reusable across multiple stream projects.
 
@@ -102,7 +102,7 @@ The whole site supports zh / en / ja, switched by `?lang=` > cookie > browser la
 
 ## Three Steps, Live in Five Minutes
 
-1. **Register and create a project** — free sign-up, sized to your stream canvas;
+1. **Register and create a project** — sign up and get a Lite trial, sized to your stream canvas;
 2. **Lay out stickers in the web editor** — add text/image stickers, configure effects and dynamic variables, with live WYSIWYG preview;
 3. **Add a browser source in OBS** — paste the render URL and enable "transparent background". Done. Later dashboard changes sync to the stream live over WebSocket.
 
@@ -117,12 +117,14 @@ Works with OBS Studio and platform streaming companions (Douyin / Kuaishou / WeC
 | Multi-channel distribution | One channel code per channel; locate leaks instantly |
 | Asset previews | Watermarked sample footage for clients — no free rides |
 
-## Free vs Pro
+## Lite vs Pro
 
-- **Free tier**: forever free — 3 projects, up to 20 stickers each, 1080p canvas, basic effects (static / hop / scroll) and `{time}{date}` variables, 50MB image storage;
-- **Pro tier**: $9.9/mo, $99/yr or $199 lifetime (or activate with a code) — 10 projects, up to 99 stickers, 4K canvas and all 21 effects, combined behaviors, `{session}{channel}{random}` variables, scene presets / trajectory drift / tiling / corner defense, 500MB image storage.
+- **Lite tier**: **7-day trial on signup** (trial length is configurable in site settings; 0 = permanent Lite) — 3 projects, up to 20 stickers each, 720p canvas (area capped at 921,600 px — 1280×720 landscape or 720×1280 portrait), basic effects (static / hop / scroll) and `{time}{date}` variables, 50MB image storage;
+- **Pro tier**: $9.9/mo, $99/yr or $199 lifetime (or activate with a code) — 10 projects, up to 99 stickers, 4K canvas (area capped at 8,294,400 px, 3840×2160), all 21 effects, combined behaviors, `{session}{channel}{random}` variables, scene presets / trajectory drift / tiling / corner defense, 500MB image storage.
 
-Start free, run the whole flow, upgrade only if it earns it — no gates.
+Plans expire into a disabled state: the render page shows a full-screen renewal prompt and uploads pause, and an expired Pro does not fall back to Lite. Lite access for users who signed up before the rename remains permanent.
+
+Start with the Lite trial, run the whole flow, upgrade only if it earns it — no gates.
 
 ## FAQ
 
